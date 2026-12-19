@@ -1,0 +1,56 @@
+# Decap CMS admin – GitHub Pages
+# 1) Regisztrálj a Decap Turbo ingyenes csomagjára: https://decapcms.org/turbo/
+# 2) Kösd össze a GitHub-fiókodat, és csak a Gyerekek-cserebere tárolót engedd.
+# 3) Hozz létre egy oldalt (site) a tárolóval, majd másold ide a Site ID-t.
+backend:
+  name: turbo-github
+  turbo_site_id: "IDE-MASOLD-A-TURBO-SITE-ID-T"
+  branch: main
+
+# Alternatíva saját OAuth-proxyval (haladó):
+# backend:
+#   name: github
+#   repo: snoopworld86/Gyerekek-cserebere
+#   branch: main
+#   base_url: https://A-SAJAT-OAUTH-PROXYD-CIME
+#   auth_endpoint: auth
+
+media_folder: "images/uploads"
+public_folder: "images/uploads"
+locale: "hu"
+publish_mode: simple
+
+collections:
+  - name: "oldal"
+    label: "Oldal adatai"
+    files:
+      - name: "adatok"
+        label: "Kihívás adatai"
+        file: "data.json"
+        fields:
+          - { label: "Cím", name: "title", widget: "string" }
+          - { label: "Alcím", name: "subtitle", widget: "string" }
+          - { label: "Célérték (Ft)", name: "goalValue", widget: "number", value_type: "int", min: 1 }
+          - { label: "Aktuális érték (Ft)", name: "currentValue", widget: "number", value_type: "int", min: 0 }
+          - { label: "Állapot", name: "status", widget: "string" }
+          - { label: "Frissítve", name: "updated", widget: "string", hint: "Formátum: ÉÉÉÉ-HH-NN" }
+          - { label: "Megjegyzés", name: "note", widget: "text", required: false }
+          - label: "Gyerekek"
+            name: "kids"
+            widget: "list"
+            fields:
+              - { label: "Név", name: "name", widget: "string" }
+              - { label: "Életkor", name: "age", widget: "number", value_type: "int", min: 0 }
+              - { label: "Álomcél", name: "dream", widget: "string" }
+              - { label: "Induló tétel", name: "item", widget: "string" }
+              - { label: "Tétel becsült értéke (Ft)", name: "itemValue", widget: "number", value_type: "int", min: 0 }
+              - { label: "Állapot", name: "status", widget: "select", options: ["Elérhető", "Tárgyalás alatt", "Elcserélve", "Eladva"] }
+              - { label: "Kártya színe", name: "color", widget: "select", options: ["pink", "blue", "green", "purple", "orange"] }
+          - label: "Csere-napló"
+            name: "log"
+            widget: "list"
+            fields:
+              - { label: "Dátum", name: "date", widget: "string", hint: "Formátum: ÉÉÉÉ-HH-NN" }
+              - { label: "Cím", name: "title", widget: "string" }
+              - { label: "Leírás", name: "description", widget: "text" }
+              - { label: "Érték a lépés után (Ft)", name: "value", widget: "number", value_type: "int", min: 0 }
