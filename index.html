@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kicsiből az 1 Millióig – Gyerekek cserebere kihívása</title>
+<meta name="description" content="Három gyerek közös cserebere kihívása: kicsiben indulva, cserével és eladással haladva az 1 millió forint felé.">
+<style>
+  :root{--bg:#0b1226;--panel:#121c3a;--panel2:#18244a;--text:#f4f6ff;--muted:#aab6dd;--line:#2a3866;--accent:#ffd166;--green:#2ee6a8}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#22336e 0,var(--bg) 55%);color:var(--text)}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 56px}
+  header{text-align:center;padding:26px 10px 8px}
+  h1{font-size:clamp(2rem,6vw,3.6rem);margin:.1em 0;line-height:1.05}
+  .sub{color:var(--muted);font-size:clamp(1rem,2.6vw,1.3rem);margin:0}
+  .panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:22px;margin:22px 0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}
+  .big{font-size:clamp(1.7rem,5vw,2.6rem);font-weight:800}
+  .muted{color:var(--muted)} .pill{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(46,230,168,.15);color:var(--green);border:1px solid rgba(46,230,168,.45);font-weight:700;font-size:.9rem}
+  .bar{height:18px;background:#0a0f22;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:16px}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,#2ee6a8,#ffd166);border-radius:999px;transition:width .8s ease}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:22px 0}
+  .card{border-radius:20px;padding:22px;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 18px 40px rgba(0,0,0,.3)}
+  .card.pink{background:linear-gradient(160deg,#4a1e46,#1b1438)} .card.blue{background:linear-gradient(160deg,#173a6e,#101a3a)} .card.green{background:linear-gradient(160deg,#0f4a3a,#0d1f33)}
+  .card.purple{background:linear-gradient(160deg,#3a216e,#171238)} .card.orange{background:linear-gradient(160deg,#6e3a17,#2a1a10)}
+  .card h2{font-size:2rem;margin:.35em 0 .1em} .age{color:var(--muted);margin:0 0 14px}
+  .label{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:800;margin:14px 0 4px}
+  .value{font-weight:800;font-size:1.15rem}
+  h2.section{font-size:1.8rem;margin:30px 0 12px}
+  .log{list-style:none;padding:0;margin:0} .log li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:10px 0}
+  .log .date{color:var(--muted);font-size:.9rem} .log h3{margin:.25em 0}
+  footer{color:var(--muted);text-align:center;margin-top:34px;line-height:1.6}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title">Kicsiből az 1 Millióig</h1>
+    <p class="sub" id="subtitle">Gyerekek cserebere kihívása</p>
+  </header>
+
+  <section class="panel" aria-label="Haladás">
+    <div class="row">
+      <div>
+        <div class="muted">Aktuális érték</div>
+        <div class="big" id="current">–</div>
+      </div>
+      <div style="text-align:right">
+        <span class="pill" id="status">Elérhető</span>
+        <div class="muted" id="goal" style="margin-top:8px"></div>
+      </div>
+    </div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="row muted" style="margin-top:10px"><span id="percent"></span><span id="updated"></span></div>
+    <p id="note" class="muted"></p>
+  </section>
+
+  <section class="cards" id="kids" aria-label="Gyerekek"></section>
+
+  <h2 class="section">Csere-napló</h2>
+  <ul class="log" id="log"></ul>
+
+  <footer>
+    <p>Az ajánlatokat és minden külső kapcsolatot a szülő kezeli.</p>
+    <p><a href="admin/">Szülői admin</a></p>
+  </footer>
+</div>
+<script>
+const fmt = n => new Intl.NumberFormat('hu-HU').format(Number(n||0)) + ' Ft';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function load(){
+  const res = await fetch('data.json?v=' + Date.now());
+  const d = await res.json();
+  document.title = d.title + ' – ' + d.subtitle;
+  document.getElementById('title').textContent = d.title;
+  document.getElementById('subtitle').textContent = d.subtitle;
+  document.getElementById('current').textContent = fmt(d.currentValue);
+  document.getElementById('goal').textContent = 'Cél: ' + fmt(d.goalValue);
+  document.getElementById('status').textContent = d.status || 'Elérhető';
+  document.getElementById('note').textContent = d.note || '';
+  document.getElementById('updated').textContent = d.updated ? 'Frissítve: ' + d.updated : '';
+  const pct = Math.min(100, (Number(d.currentValue||0) / Number(d.goalValue||1)) * 100);
+  document.getElementById('fill').style.width = Math.max(pct, 0.6) + '%';
+  document.getElementById('percent').textContent = pct.toLocaleString('hu-HU',{minimumFractionDigits:2,maximumFractionDigits:2}) + '% az 1 millióból';
+  document.getElementById('kids').innerHTML = (d.kids||[]).map(k => `
+    <article class="card ${esc(k.color||'blue')}">
+      <span class="pill">${esc(k.status||'Elérhető')}</span>
+      <h2>${esc(k.name)}</h2>
+      <p class="age">${esc(k.age)} éves</p>
+      <p class="label">Álomcél</p><p>${esc(k.dream)}</p>
+      <p class="label">Induló tétel</p><p>${esc(k.item)}</p>
+      <p class="value">kb. ${fmt(k.itemValue)}</p>
+    </article>`).join('');
+  document.getElementById('log').innerHTML = [...(d.log||[])].reverse().map(e => `
+    <li><div class="date">${esc(e.date)}</div><h3>${esc(e.title)}</h3>
+    <p>${esc(e.description)}</p><p class="value">${fmt(e.value)}</p></li>`).join('');
+}
+load().catch(() => { document.getElementById('current').textContent = 'Az adatok betöltése nem sikerült.'; });
+</script>
+</body>
+</html>
