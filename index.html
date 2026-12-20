@@ -48,6 +48,9 @@
   .milestone.done{color:#10162e;background:linear-gradient(90deg,#2ee6a8,#ffd166);border-color:transparent}
   .share-btn{margin-top:16px;padding:13px 22px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.06);color:var(--text);font:inherit;font-weight:800;cursor:pointer}
   iframe.offer-frame{width:100%;min-height:980px;border:0;border-radius:16px;background:#fff}
+  .card-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin-bottom:14px;background:#0a0f22}
+  .card-placeholder{width:100%;aspect-ratio:4/3;border-radius:14px;margin-bottom:14px;background:rgba(255,255,255,.06);border:2px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-weight:700;text-align:center;padding:16px}
+  .log-img{width:100%;max-height:320px;object-fit:cover;border-radius:12px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -161,6 +164,7 @@ async function load(){
   document.getElementById('percent').textContent = pct.toLocaleString('hu-HU',{minimumFractionDigits:2,maximumFractionDigits:2}) + '% az 1 millióból';
   document.getElementById('kids').innerHTML = (d.kids||[]).map(k => `
     <article class="card ${esc(k.color||'blue')}">
+      ${k.image ? `<img class="card-img" src="${esc(k.image)}" alt="${esc(k.item)} fotója" loading="lazy">` : `<div class="card-placeholder">📸<br>Fotó hamarosan</div>`}
       <span class="pill">${esc(k.status||'Elérhető')}</span>
       <h2>${esc(k.name)}</h2>
       <p class="age">${esc(k.age)} éves</p>
@@ -173,7 +177,8 @@ async function load(){
     `<div class="milestone ${Number(d.currentValue||0) >= m ? 'done' : ''}">${fmt(m)}</div>`).join('');
   document.getElementById('log').innerHTML = [...(d.log||[])].reverse().map(e => `
     <li><div class="date">${esc(e.date)}</div><h3>${esc(e.title)}</h3>
-    <p>${esc(e.description)}</p><p class="value">${fmt(e.value)}</p></li>`).join('');
+    <p>${esc(e.description)}</p><p class="value">${fmt(e.value)}</p>
+    ${e.image ? `<img class="log-img" src="${esc(e.image)}" alt="${esc(e.title)} fotója" loading="lazy">` : ''}</li>`).join('');
 }
 load().catch(() => { document.getElementById('current').textContent = 'Az adatok betöltése nem sikerült.'; });
 
