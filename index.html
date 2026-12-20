@@ -61,6 +61,7 @@
   @media(min-width:760px){.sticky-cta{display:none}}
   body{padding-bottom:76px}
   @media(min-width:760px){body{padding-bottom:0}}
+  .kid-offer{margin-top:16px;width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(90deg,#2ee6a8,#ffd166);color:#10162e;font:inherit;font-weight:900;cursor:pointer}
 </style>
 </head>
 <body>
@@ -105,15 +106,20 @@
 
   <h2 class="section" id="ajanlat">Ajánlatot teszek</h2>
   <section class="panel" aria-label="Ajánlat űrlap">
-    <p class="muted">Megvennéd a jelenlegi csomagot, vagy cseretárgyat ajánlanál? Írd be az összeget vagy a cseretárgyat, az ajánlat a szülőhöz érkezik.</p>
+    <p class="muted">Megvennéd valamelyik gyerek tárgyát, vagy cseretárgyat ajánlanál? Írd be az összeget vagy a cseretárgyat, az ajánlat a szülőhöz érkezik.</p>
     <form id="offer-form">
       <div class="offer-grid">
         <div class="field">
+          <label for="offer-target">Kinek / mire szól az ajánlat?</label>
+          <select id="offer-target" required>
+          </select>
+        </div>
+        <div class="field">
           <label for="offer-type">Ajánlat típusa</label>
           <select id="offer-type" name="ajánlat_típusa" required>
-            <option value="Megvétel">Megvenném</option>
-            <option value="Csere">Cserélnék</option>
-            <option value="Csere és ráfizetés">Cserélnék és ráfizetnék</option>
+            <option value="Megvenném">Megvenném</option>
+            <option value="Cserélnék">Cserélnék</option>
+            <option value="Cserélnék és ráfizetnék">Cserélnék és ráfizetnék</option>
           </select>
         </div>
         <div class="field" id="amount-field">
@@ -182,7 +188,14 @@ async function load(){
       <p class="label">Álomcél</p><p>${esc(k.dream)}</p>
       <p class="label">Induló tétel</p><p>${esc(k.item)}</p>
       <p class="value">kb. ${fmt(k.itemValue)}</p>
+      <button class="kid-offer" type="button" data-target="${esc(k.name)} – ${esc(k.item)}">Ajánlatot teszek ${esc(k.name)} tárgyára</button>
     </article>`).join('');
+  const targetSel = document.getElementById('offer-target');
+  (d.kids||[]).forEach(k => { const o=document.createElement('option'); o.value=k.name+' – '+k.item; o.textContent=k.name+' – '+k.item; targetSel.appendChild(o); });
+  document.querySelectorAll('.kid-offer').forEach(b => b.addEventListener('click', () => {
+    targetSel.value = b.dataset.target;
+    document.getElementById('ajanlat').scrollIntoView({behavior:'smooth'});
+  }));
   const marks = [10000,25000,50000,100000,250000,500000,1000000];
   document.getElementById('milestones').innerHTML = marks.map(m =>
     `<div class="milestone ${Number(d.currentValue||0) >= m ? 'done' : ''}">${fmt(m)}</div>`).join('');
@@ -204,9 +217,9 @@ const ENTRY = { type:'entry.1632379072', amount:'entry.184911493', trade:'entry.
 const typeSel = document.getElementById('offer-type');
 function toggleOfferFields(){
   const t = typeSel.value;
-  document.getElementById('amount-field').hidden = (t === 'Csere');
-  document.getElementById('trade-field').hidden = (t === 'Megvétel');
-  document.getElementById('trade-value-field').hidden = (t === 'Megvétel');
+  document.getElementById('amount-field').hidden = (t === 'Cserélnék');
+  document.getElementById('trade-field').hidden = (t === 'Megvenném');
+  document.getElementById('trade-value-field').hidden = (t === 'Megvenném');
 }
 typeSel.addEventListener('change', toggleOfferFields);
 toggleOfferFields();
@@ -218,8 +231,8 @@ document.getElementById('offer-form').addEventListener('submit', async (e) => {
   const btn = form.querySelector('.submit');
   const amount = document.getElementById('offer-amount').value;
   const trade = document.getElementById('trade-item').value.trim();
-  if (typeSel.value !== 'Csere' && !amount) { msg.textContent = 'Kérlek, írd be a felajánlott összeget.'; return; }
-  if (typeSel.value !== 'Megvétel' && !trade) { msg.textContent = 'Kérlek, írd be, mit adnál cserébe.'; return; }
+  if (typeSel.value !== 'Cserélnék' && !amount) { msg.textContent = 'Kérlek, írd be a felajánlott összeget.'; return; }
+  if (typeSel.value !== 'Megvenném' && !trade) { msg.textContent = 'Kérlek, írd be, mit adnál cserébe.'; return; }
   btn.disabled = true; msg.textContent = 'Küldés…';
   try {
     const body = new URLSearchParams();
@@ -231,7 +244,8 @@ document.getElementById('offer-form').addEventListener('submit', async (e) => {
     body.set(ENTRY.name, document.getElementById('offer-name').value.trim());
     body.set(ENTRY.contact, document.getElementById('offer-contact').value.trim());
     const m = document.getElementById('offer-message').value.trim();
-    if (m) body.set(ENTRY.message, m);
+    const target = document.getElementById('offer-target').value;
+    body.set(ENTRY.message, '[Ajánlat: ' + target + ']' + (m ? ' ' + m : ''));
     const iframe = document.createElement('iframe');
     iframe.name = 'offer-target'; iframe.style.display = 'none';
     document.body.appendChild(iframe);
