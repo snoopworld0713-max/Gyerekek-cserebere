@@ -46,6 +46,7 @@ collections:
               - { label: "Tétel becsült értéke (Ft)", name: "itemValue", widget: "number", value_type: "int", min: 0 }
               - { label: "Állapot", name: "status", widget: "select", options: ["Elérhető", "Tárgyalás alatt", "Elcserélve", "Eladva"] }
               - { label: "Kártya színe", name: "color", widget: "select", options: ["pink", "blue", "green", "purple", "orange"] }
+              - { label: "Tárgy fotója", name: "image", widget: "image", required: false }
           - label: "Csere-napló"
             name: "log"
             widget: "list"
@@ -54,3 +55,4 @@ collections:
               - { label: "Cím", name: "title", widget: "string" }
               - { label: "Leírás", name: "description", widget: "text" }
               - { label: "Érték a lépés után (Ft)", name: "value", widget: "number", value_type: "int", min: 0 }
+              - { label: "Fotó", name: "image", widget: "image", required: false }
