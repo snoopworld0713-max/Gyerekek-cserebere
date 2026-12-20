@@ -71,7 +71,7 @@
     <p class="sub" id="subtitle">Gyerekek cserebere kihívása</p>
     <div class="hero-badges">
       <span class="badge">3 gyerek, egy közös lánc</span>
-      <span class="badge">Indulás: 6 000 Ft</span>
+      <span class="badge">Indulás: 23 000 Ft</span>
       <span class="badge">Cél: 1 000 000 Ft</span>
     </div>
     <button class="share-btn" id="share-btn" type="button">Oldal megosztása</button>
@@ -96,8 +96,8 @@
 
   <h2 class="section">Hogyan működik?</h2>
   <section class="steps" aria-label="Hogyan működik">
-    <article class="step"><div class="num">1</div><h3>Kicsiben indulunk</h3><p class="muted">Krisz, Zoé és Milán egy-egy saját tárgyából áll a kezdő csomag, összesen kb. 6 000 Ft értékben.</p></article>
-    <article class="step"><div class="num">2</div><h3>Csere vagy eladás</h3><p class="muted">A csomagot értékesebbre cseréljük, vagy eladjuk, és az árából értékesebb tárgyat veszünk. Ajánlatot az oldalon tehetsz, összeggel vagy cseretárggyal.</p></article>
+    <article class="step"><div class="num">1</div><h3>Kicsiben indulunk</h3><p class="muted">Krisz, Zoé és Milán egy-egy saját tárgyával indul, összesen kb. 23 000 Ft értékben, külön-külön ajánlhatóan.</p></article>
+    <article class="step"><div class="num">2</div><h3>Csere vagy eladás</h3><p class="muted">A tárgyakat értékesebbre cseréljük, vagy eladjuk, és az árukból értékesebb tárgyat veszünk. Ajánlatot az oldalon tehetsz, összeggel vagy cseretárggyal.</p></article>
     <article class="step"><div class="num">3</div><h3>Lépésről lépésre</h3><p class="muted">Minden lépést rögzítünk a csere-naplóban, és haladunk az 1 000 000 Ft felé. Az ajánlatokat a szülő kezeli.</p></article>
   </section>
 
@@ -187,6 +187,7 @@ async function load(){
       <p class="age">${esc(k.age)} éves</p>
       <p class="label">Álomcél</p><p>${esc(k.dream)}</p>
       <p class="label">Induló tétel</p><p>${esc(k.item)}</p>
+      ${k.description ? `<p class="muted">${esc(k.description)}</p>` : ''}
       <p class="value">kb. ${fmt(k.itemValue)}</p>
       <button class="kid-offer" type="button" data-target="${esc(k.name)} – ${esc(k.item)}">Ajánlatot teszek ${esc(k.name)} tárgyára</button>
     </article>`).join('');

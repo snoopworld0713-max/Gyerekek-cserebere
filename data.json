@@ -1,1 +1,49 @@
-{"currentValue":6000,"goalValue":1000000,"kids":[{"age":14,"color":"pink","dream":"Saját gép rajzoláshoz, jobb eszközökkel, művészeti irány","item":"Egy plüss a gyűjteményéből","itemValue":1000,"name":"Zoé","status":"Elérhető"},{"age":14,"color":"blue","dream":"Saját gamer PC szett, számítástechnikai iskola","item":"8 GB pendrive","itemValue":500,"name":"Krisz","status":"Elérhető"},{"age":9,"color":"green","dream":"Rendőr szeretne lenni","item":"Fortnite Nerf sorozatlövő","itemValue":4500,"name":"Milán","status":"Elérhető"}],"log":[{"date":"2026-12-19","description":"Megnyílt a közös cserebere kihívás: Zoé plüsse, Krisz 8 GB pendrive-ja és Milán Fortnite Nerf sorozatlövője.","title":"Indulás","value":6000}],"note":"Egy közös lánc mindhárom gyereknek. Az ajánlatokat és minden külső kapcsolatot a szülő kezeli.","status":"Felkínálva – ajánlatokat várunk","subtitle":"Gyerekek cserebere kihívása","title":"Kicsiből az 1 Millióig","updated":"2026-12-19"}
+{
+  "currentValue": 23000,
+  "goalValue": 1000000,
+  "kids": [
+    {
+      "age": 14,
+      "color": "pink",
+      "dream": "Saját gép rajzoláshoz, jobb eszközökkel, művészeti irány",
+      "item": "Xplora 3 GPS okosóra",
+      "itemValue": 15000,
+      "name": "Zoé",
+      "status": "Elérhető",
+      "description": "Régi, első GPS okosórája, szinte nem is használták, mert akkor az iskola nem engedélyezte, azóta itthon állt. A töltője elkeveredett, de kb. 1 500 Ft-ért rendelhető hozzá. Mindenre garanciát vállalunk."
+    },
+    {
+      "age": 14,
+      "color": "blue",
+      "dream": "Saját gamer PC szett, számítástechnikai iskola",
+      "item": "8 GB pendrive",
+      "itemValue": 3000,
+      "name": "Krisz",
+      "status": "Elérhető",
+      "description": "Krisz 8 GB-os pendrive-ja."
+    },
+    {
+      "age": 9,
+      "color": "green",
+      "dream": "Rendőr szeretne lenni",
+      "item": "Fortnite Nerf sorozatlövő",
+      "itemValue": 5000,
+      "name": "Milán",
+      "status": "Elérhető",
+      "description": "Működő sorozatlövő, csak elem kell bele."
+    }
+  ],
+  "log": [
+    {
+      "date": "2026-12-20",
+      "title": "Indulás",
+      "description": "Megnyílt a cserebere kihívás: Zoé Xplora 3 GPS okosórája, Krisz 8 GB pendrive-ja és Milán Fortnite Nerf sorozatlövője, külön-külön ajánlhatóan.",
+      "value": 23000
+    }
+  ],
+  "note": "Minden gyerek tárgyára külön-külön lehet ajánlatot tenni. Az ajánlatokat és minden külső kapcsolatot a szülő kezeli.",
+  "status": "Felkínálva – ajánlatokat várunk",
+  "subtitle": "Gyerekek cserebere kihívása",
+  "title": "Kicsiből az 1 Millióig",
+  "updated": "2026-12-20"
+}
