@@ -216,7 +216,15 @@ document.getElementById('offer-form').addEventListener('submit', async (e) => {
     body.set(ENTRY.contact, document.getElementById('offer-contact').value.trim());
     const m = document.getElementById('offer-message').value.trim();
     if (m) body.set(ENTRY.message, m);
-    await fetch(OFFER_ENDPOINT, { method:'POST', mode:'no-cors', body });
+    const iframe = document.createElement('iframe');
+    iframe.name = 'offer-target'; iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+    const gform = document.createElement('form');
+    gform.method = 'POST'; gform.action = OFFER_ENDPOINT; gform.target = 'offer-target';
+    body.forEach((v, k) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; gform.appendChild(i); });
+    document.body.appendChild(gform);
+    gform.submit();
+    setTimeout(() => { gform.remove(); iframe.remove(); }, 4000);
     form.reset(); toggleOfferFields();
     msg.textContent = 'Köszönjük! Az ajánlatod megérkezett a szülőhöz.';
   } catch {
