@@ -61,6 +61,7 @@
   @media(min-width:760px){.sticky-cta{display:none}}
   body{padding-bottom:76px}
   @media(min-width:760px){body{padding-bottom:0}}
+  .card-thumbs{display:flex;gap:8px;margin:-6px 0 14px}.card-thumbs img{width:64px;height:48px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}.card-thumbs img.active{border-color:var(--accent)}
   .kid-offer{margin-top:16px;width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(90deg,#2ee6a8,#ffd166);color:#10162e;font:inherit;font-weight:900;cursor:pointer}
 </style>
 </head>
@@ -182,6 +183,7 @@ async function load(){
   document.getElementById('kids').innerHTML = (d.kids||[]).map(k => `
     <article class="card ${esc(k.color||'blue')}">
       ${k.image ? `<img class="card-img" src="${esc(k.image)}" alt="${esc(k.item)} fotója" loading="lazy">` : `<div class="card-placeholder">📸<br>Fotó hamarosan</div>`}
+      ${(k.images&&k.images.length>1) ? `<div class="card-thumbs">${k.images.map((im,i)=>`<img src="${esc(im)}" alt="" loading="lazy" class="${i===0?'active':''}" onclick="const c=this.closest('.card');c.querySelector('.card-img').src=this.src;c.querySelectorAll('.card-thumbs img').forEach(t=>t.classList.remove('active'));this.classList.add('active')">`).join('')}</div>` : ''}
       <span class="pill">${esc(k.status||'Elérhető')}</span>
       <h2>${esc(k.name)}</h2>
       <p class="age">${esc(k.age)} éves</p>

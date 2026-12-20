@@ -6,21 +6,30 @@
       "age": 14,
       "color": "pink",
       "dream": "Saját gép rajzoláshoz, jobb eszközökkel, művészeti irány",
-      "item": "Xplora 3 GPS okosóra",
+      "item": "Xplora X5 Play GPS okosóra",
       "itemValue": 15000,
       "name": "Zoé",
       "status": "Elérhető",
-      "description": "Régi, első GPS okosórája, szinte nem is használták, mert akkor az iskola nem engedélyezte, azóta itthon állt. A töltője elkeveredett, de kb. 1 500 Ft-ért rendelhető hozzá. Mindenre garanciát vállalunk."
+      "description": "Régi, első GPS okosórája, szinte nem is használták, mert akkor az iskola nem engedélyezte, azóta itthon állt. A töltője elkeveredett, de kb. 1 500 Ft-ért rendelhető hozzá. Mindenre garanciát vállalunk.",
+      "image": "images/uploads/zoe-xplora-elol.jpg",
+      "images": [
+        "images/uploads/zoe-xplora-elol.jpg",
+        "images/uploads/zoe-xplora-hatul.jpg"
+      ]
     },
     {
       "age": 14,
       "color": "blue",
       "dream": "Saját gamer PC szett, számítástechnikai iskola",
-      "item": "8 GB pendrive",
+      "item": "ADATA C906 8 GB pendrive",
       "itemValue": 3000,
       "name": "Krisz",
       "status": "Elérhető",
-      "description": "Krisz 8 GB-os pendrive-ja."
+      "description": "Krisz ADATA C906 8 GB-os pendrive-ja.",
+      "image": "images/uploads/krisz-pendrive.jpg",
+      "images": [
+        "images/uploads/krisz-pendrive.jpg"
+      ]
     },
     {
       "age": 9,
@@ -30,14 +39,19 @@
       "itemValue": 5000,
       "name": "Milán",
       "status": "Elérhető",
-      "description": "Működő sorozatlövő, csak elem kell bele."
+      "description": "Működő sorozatlövő, csak elem kell bele.",
+      "image": "images/uploads/milan-nerf-2.jpg",
+      "images": [
+        "images/uploads/milan-nerf-2.jpg",
+        "images/uploads/milan-nerf-1.jpg"
+      ]
     }
   ],
   "log": [
     {
       "date": "2026-12-20",
       "title": "Indulás",
-      "description": "Megnyílt a cserebere kihívás: Zoé Xplora 3 GPS okosórája, Krisz 8 GB pendrive-ja és Milán Fortnite Nerf sorozatlövője, külön-külön ajánlhatóan.",
+      "description": "Megnyílt a cserebere kihívás: Zoé Xplora X5 Play GPS okosórája, Krisz ADATA 8 GB pendrive-ja és Milán Fortnite Nerf sorozatlövője, külön-külön ajánlhatóan.",
       "value": 23000
     }
   ],
