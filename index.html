@@ -51,6 +51,16 @@
   .card-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin-bottom:14px;background:#0a0f22}
   .card-placeholder{width:100%;aspect-ratio:4/3;border-radius:14px;margin-bottom:14px;background:rgba(255,255,255,.06);border:2px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-weight:700;text-align:center;padding:16px}
   .log-img{width:100%;max-height:320px;object-fit:cover;border-radius:12px;margin-top:12px}
+  html{scroll-behavior:smooth}
+  h1{background:linear-gradient(90deg,#2ee6a8,#ffd166,#ff8fab);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .panel,.card,.step{transition:transform .25s ease,box-shadow .25s ease}
+  .card:hover,.step:hover{transform:translateY(-4px);box-shadow:0 24px 48px rgba(0,0,0,.45)}
+  .fill{position:relative;min-width:14px}
+  .badge{background:rgba(255,209,102,.1);border-color:rgba(255,209,102,.4)}
+  .sticky-cta{position:fixed;left:16px;right:16px;bottom:16px;z-index:10;display:block;text-align:center;padding:16px;border-radius:16px;background:linear-gradient(90deg,#2ee6a8,#ffd166);color:#10162e;font-weight:900;font-size:1.05rem;text-decoration:none;box-shadow:0 16px 36px rgba(0,0,0,.5)}
+  @media(min-width:760px){.sticky-cta{display:none}}
+  body{padding-bottom:76px}
+  @media(min-width:760px){body{padding-bottom:0}}
 </style>
 </head>
 <body>
@@ -93,7 +103,7 @@
   <h2 class="section">A gyerekek és az álmaik</h2>
   <section class="cards" id="kids" aria-label="Gyerekek"></section>
 
-  <h2 class="section">Ajánlatot teszek</h2>
+  <h2 class="section" id="ajanlat">Ajánlatot teszek</h2>
   <section class="panel" aria-label="Ajánlat űrlap">
     <p class="muted">Megvennéd a jelenlegi csomagot, vagy cseretárgyat ajánlanál? Írd be az összeget vagy a cseretárgyat, az ajánlat a szülőhöz érkezik.</p>
     <form id="offer-form">
@@ -145,6 +155,7 @@
     <p><a href="admin/">Szülői admin</a></p>
   </footer>
 </div>
+<a class="sticky-cta" href="#ajanlat">Ajánlatot teszek</a>
 <script>
 const fmt = n => new Intl.NumberFormat('hu-HU').format(Number(n||0)) + ' Ft';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
