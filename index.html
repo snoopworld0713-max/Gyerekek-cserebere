@@ -30,6 +30,24 @@
   .log .date{color:var(--muted);font-size:.9rem} .log h3{margin:.25em 0}
   footer{color:var(--muted);text-align:center;margin-top:34px;line-height:1.6}
   a{color:var(--accent)}
+  .offer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .field label{display:block;font-weight:700;margin:0 0 6px}
+  .field input,.field select,.field textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0a0f22;color:var(--text);font:inherit}
+  .field textarea{min-height:96px;resize:vertical}
+  .full{grid-column:1/-1}
+  .submit{margin-top:16px;width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(90deg,#2ee6a8,#ffd166);color:#10162e;font:inherit;font-weight:900;cursor:pointer}
+  .submit:disabled{opacity:.6;cursor:wait}
+  .form-msg{margin-top:12px;font-weight:700}
+  .hero-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .badge{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-weight:700}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:22px 0}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+  .step .num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2ee6a8,#ffd166);color:#10162e;font-weight:900;font-size:1.2rem}
+  .milestones{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .milestone{flex:1 1 120px;text-align:center;padding:12px;border-radius:14px;border:1px solid var(--line);background:#0a0f22;color:var(--muted);font-weight:700}
+  .milestone.done{color:#10162e;background:linear-gradient(90deg,#2ee6a8,#ffd166);border-color:transparent}
+  .share-btn{margin-top:16px;padding:13px 22px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.06);color:var(--text);font:inherit;font-weight:800;cursor:pointer}
+  iframe.offer-frame{width:100%;min-height:980px;border:0;border-radius:16px;background:#fff}
 </style>
 </head>
 <body>
@@ -37,6 +55,12 @@
   <header>
     <h1 id="title">Kicsiből az 1 Millióig</h1>
     <p class="sub" id="subtitle">Gyerekek cserebere kihívása</p>
+    <div class="hero-badges">
+      <span class="badge">3 gyerek, egy közös lánc</span>
+      <span class="badge">Indulás: 6 000 Ft</span>
+      <span class="badge">Cél: 1 000 000 Ft</span>
+    </div>
+    <button class="share-btn" id="share-btn" type="button">Oldal megosztása</button>
   </header>
 
   <section class="panel" aria-label="Haladás">
@@ -53,9 +77,62 @@
     <div class="bar"><div class="fill" id="fill"></div></div>
     <div class="row muted" style="margin-top:10px"><span id="percent"></span><span id="updated"></span></div>
     <p id="note" class="muted"></p>
+    <div class="milestones" id="milestones" aria-label="Mérföldkövek"></div>
   </section>
 
+  <h2 class="section">Hogyan működik?</h2>
+  <section class="steps" aria-label="Hogyan működik">
+    <article class="step"><div class="num">1</div><h3>Kicsiben indulunk</h3><p class="muted">Krisz, Zoé és Milán egy-egy saját tárgyából áll a kezdő csomag, összesen kb. 6 000 Ft értékben.</p></article>
+    <article class="step"><div class="num">2</div><h3>Csere vagy eladás</h3><p class="muted">A csomagot értékesebbre cseréljük, vagy eladjuk, és az árából értékesebb tárgyat veszünk. Ajánlatot az oldalon tehetsz, összeggel vagy cseretárggyal.</p></article>
+    <article class="step"><div class="num">3</div><h3>Lépésről lépésre</h3><p class="muted">Minden lépést rögzítünk a csere-naplóban, és haladunk az 1 000 000 Ft felé. Az ajánlatokat a szülő kezeli.</p></article>
+  </section>
+
+  <h2 class="section">A gyerekek és az álmaik</h2>
   <section class="cards" id="kids" aria-label="Gyerekek"></section>
+
+  <h2 class="section">Ajánlatot teszek</h2>
+  <section class="panel" aria-label="Ajánlat űrlap">
+    <p class="muted">Megvennéd a jelenlegi csomagot, vagy cseretárgyat ajánlanál? Írd be az összeget vagy a cseretárgyat, az ajánlat a szülőhöz érkezik.</p>
+    <form id="offer-form">
+      <div class="offer-grid">
+        <div class="field">
+          <label for="offer-type">Ajánlat típusa</label>
+          <select id="offer-type" name="ajánlat_típusa" required>
+            <option value="Megvétel">Megvenném</option>
+            <option value="Csere">Cserélnék</option>
+            <option value="Csere és ráfizetés">Cserélnék és ráfizetnék</option>
+          </select>
+        </div>
+        <div class="field" id="amount-field">
+          <label for="offer-amount">Felajánlott összeg (Ft)</label>
+          <input id="offer-amount" name="felajánlott_összeg_ft" type="number" min="0" step="100" inputmode="numeric" placeholder="Pl. 8000">
+        </div>
+        <div class="field" id="trade-field" hidden>
+          <label for="trade-item">Cseretárgy</label>
+          <input id="trade-item" name="cseretárgy" type="text" placeholder="Mit adnál cserébe?">
+        </div>
+        <div class="field" id="trade-value-field" hidden>
+          <label for="trade-value">Cseretárgy becsült értéke (Ft)</label>
+          <input id="trade-value" name="cseretárgy_értéke_ft" type="number" min="0" step="100" inputmode="numeric" placeholder="Pl. 10000">
+        </div>
+        <div class="field">
+          <label for="offer-name">Neved</label>
+          <input id="offer-name" name="név" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="offer-contact">Elérhetőséged (e-mail vagy telefon)</label>
+          <input id="offer-contact" name="elérhetőség" type="text" autocomplete="email" required>
+        </div>
+        <div class="field full">
+          <label for="offer-message">Üzenet</label>
+          <textarea id="offer-message" name="üzenet" placeholder="Bármi, amit tudnunk kell az ajánlatodról"></textarea>
+        </div>
+      </div>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+      <button class="submit" type="submit">Ajánlat elküldése</button>
+      <p class="form-msg" id="form-msg" role="status"></p>
+    </form>
+  </section>
 
   <h2 class="section">Csere-napló</h2>
   <ul class="log" id="log"></ul>
@@ -91,11 +168,61 @@ async function load(){
       <p class="label">Induló tétel</p><p>${esc(k.item)}</p>
       <p class="value">kb. ${fmt(k.itemValue)}</p>
     </article>`).join('');
+  const marks = [10000,25000,50000,100000,250000,500000,1000000];
+  document.getElementById('milestones').innerHTML = marks.map(m =>
+    `<div class="milestone ${Number(d.currentValue||0) >= m ? 'done' : ''}">${fmt(m)}</div>`).join('');
   document.getElementById('log').innerHTML = [...(d.log||[])].reverse().map(e => `
     <li><div class="date">${esc(e.date)}</div><h3>${esc(e.title)}</h3>
     <p>${esc(e.description)}</p><p class="value">${fmt(e.value)}</p></li>`).join('');
 }
 load().catch(() => { document.getElementById('current').textContent = 'Az adatok betöltése nem sikerült.'; });
+
+document.getElementById('share-btn').addEventListener('click', async () => {
+  const data = { title: document.title, text: 'Kicsiből az 1 Millióig – a gyerekek cserebere kihívása. Kövesd a haladásunkat!', url: location.href };
+  if (navigator.share) { try { await navigator.share(data); } catch {} }
+  else { await navigator.clipboard.writeText(location.href); document.getElementById('share-btn').textContent = 'Link másolva!'; }
+});
+
+const OFFER_ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLSeqKH8w0riWXqwUW8f-YnBM8o3fr9UsnPnneO10sgGGNlZ5Nw/formResponse';
+const ENTRY = { type:'entry.1632379072', amount:'entry.184911493', trade:'entry.332124028', tradeValue:'entry.592600918', name:'entry.1854621323', contact:'entry.962989250', message:'entry.734442969' };
+const typeSel = document.getElementById('offer-type');
+function toggleOfferFields(){
+  const t = typeSel.value;
+  document.getElementById('amount-field').hidden = (t === 'Csere');
+  document.getElementById('trade-field').hidden = (t === 'Megvétel');
+  document.getElementById('trade-value-field').hidden = (t === 'Megvétel');
+}
+typeSel.addEventListener('change', toggleOfferFields);
+toggleOfferFields();
+
+document.getElementById('offer-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const msg = document.getElementById('form-msg');
+  const btn = form.querySelector('.submit');
+  const amount = document.getElementById('offer-amount').value;
+  const trade = document.getElementById('trade-item').value.trim();
+  if (typeSel.value !== 'Csere' && !amount) { msg.textContent = 'Kérlek, írd be a felajánlott összeget.'; return; }
+  if (typeSel.value !== 'Megvétel' && !trade) { msg.textContent = 'Kérlek, írd be, mit adnál cserébe.'; return; }
+  btn.disabled = true; msg.textContent = 'Küldés…';
+  try {
+    const body = new URLSearchParams();
+    body.set(ENTRY.type, typeSel.value);
+    if (amount) body.set(ENTRY.amount, amount);
+    if (trade) body.set(ENTRY.trade, trade);
+    const tv = document.getElementById('trade-value').value;
+    if (tv) body.set(ENTRY.tradeValue, tv);
+    body.set(ENTRY.name, document.getElementById('offer-name').value.trim());
+    body.set(ENTRY.contact, document.getElementById('offer-contact').value.trim());
+    const m = document.getElementById('offer-message').value.trim();
+    if (m) body.set(ENTRY.message, m);
+    await fetch(OFFER_ENDPOINT, { method:'POST', mode:'no-cors', body });
+    form.reset(); toggleOfferFields();
+    msg.textContent = 'Köszönjük! Az ajánlatod megérkezett a szülőhöz.';
+  } catch {
+    msg.textContent = 'Az ajánlat küldése nem sikerült. Kérlek, próbáld újra később.';
+  } finally { btn.disabled = false; }
+});
 </script>
 </body>
 </html>
