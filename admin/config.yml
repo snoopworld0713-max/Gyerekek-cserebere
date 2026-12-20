@@ -4,7 +4,7 @@
 # 3) Hozz létre egy oldalt (site) a tárolóval, majd másold ide a Site ID-t.
 backend:
   name: turbo-github
-  turbo_site_id: "IDE-MASOLD-A-TURBO-SITE-ID-T"
+  turbo_site_id: "2f153784-9f26-4114-b9c1-854030935a27"
   branch: main
 
 # Alternatíva saját OAuth-proxyval (haladó):
